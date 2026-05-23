@@ -1,0 +1,12 @@
+runtime: nodejs20
+instance_class: F1
+
+env_variables:
+  OAUTH_CLIENT_ID: "REDACTED"
+  OAUTH_CLIENT_SECRET: "REDACTED"
+  SESSION_API_KEY: "REDACTED"
+  INGEST_URL: "https://northamerica-northeast1-gwr-gdocs.cloudfunctions.net/session-ingest"
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 2

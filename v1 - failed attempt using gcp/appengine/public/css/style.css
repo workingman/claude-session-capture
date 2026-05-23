@@ -1,0 +1,113 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1a1a1a;
+  line-height: 1.6;
+  background: #fafafa;
+}
+
+/* Header */
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+#header h1 {
+  font-size: 1.1em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+nav a {
+  color: #555;
+  text-decoration: none;
+  font-size: 0.9em;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover { color: #1a1a1a; }
+nav a.active { color: #1a73e8; border-bottom-color: #1a73e8; }
+nav { display: flex; gap: 20px; }
+
+/* Auth area */
+#auth-area { display: flex; align-items: center; gap: 12px; }
+
+#user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+}
+
+#user-avatar { border-radius: 50%; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 0.9em;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover { background: #f5f5f5; }
+.btn-primary { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+.btn-primary:hover { background: #1557b0; }
+.btn-large { padding: 12px 24px; font-size: 1em; }
+.btn-small { padding: 4px 10px; font-size: 0.8em; }
+
+/* Pages */
+#app { max-width: 900px; margin: 40px auto; padding: 0 24px; }
+.page h2 { margin-bottom: 12px; font-size: 1.4em; }
+.center { text-align: center; padding-top: 80px; }
+.center .btn { margin-top: 20px; }
+
+/* Utilities */
+.hidden { display: none !important; }
+.muted { color: #666; font-size: 0.9em; margin-bottom: 16px; }
+
+.placeholder-box {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  color: #999;
+}
+
+pre {
+  background: #f5f5f5;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85em;
+  margin: 12px 0;
+}
+
+.warn {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-size: 0.9em;
+}

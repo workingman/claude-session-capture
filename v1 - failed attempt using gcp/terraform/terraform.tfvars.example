@@ -1,0 +1,8 @@
+project          = "gwr-gdocs"
+region           = "northamerica-northeast1"
+bucket_name      = "sam-session-capture"
+workspace_domain = "senseandmotion.co"
+support_email    = "geoff@senseandmotion.co"
+# api_key              = "pass via TF_VAR_api_key"
+# oauth_client_id      = "pass via TF_VAR_oauth_client_id"
+# oauth_client_secret  = "pass via TF_VAR_oauth_client_secret"

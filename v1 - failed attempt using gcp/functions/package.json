@@ -1,0 +1,13 @@
+{
+  "name": "session-capture",
+  "version": "1.0.0",
+  "description": "Claude Code session capture and storage",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^7.0.0",
+    "@google-cloud/secret-manager": "^5.0.0"
+  }
+}

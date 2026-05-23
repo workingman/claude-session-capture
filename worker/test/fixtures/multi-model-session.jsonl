@@ -1,0 +1,17 @@
+{"type":"user","timestamp":"2026-03-26T12:00:00Z","sessionId":"sess-multi","cwd":"/home/dev/multi","gitBranch":"feature","message":{"role":"user","content":"Hello"}}
+{"type":"assistant","timestamp":"2026-03-26T12:00:05Z","message":{"role":"assistant","model":"claude-sonnet-4-20250514","usage":{"input_tokens":100,"output_tokens":50,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"stop_reason":"end_turn","content":[{"type":"text","text":"Hi"}]}}
+{"type":"system","timestamp":"2026-03-26T12:00:06Z","subtype":"turn_duration","durationMs":5000,"message":{"role":"system","content":"Turn duration"}}
+{"type":"user","timestamp":"2026-03-26T12:01:00Z","message":{"role":"user","content":"Switch model"}}
+{"type":"assistant","timestamp":"2026-03-26T12:01:10Z","message":{"role":"assistant","model":"claude-opus-4-20250514","usage":{"input_tokens":200,"output_tokens":100,"cache_creation_input_tokens":5,"cache_read_input_tokens":10},"stop_reason":"tool_use","content":[{"type":"tool_use","id":"tool-1","name":"Bash","input":{"command":"ls"}}]}}
+{"type":"system","timestamp":"2026-03-26T12:01:11Z","subtype":"turn_duration","durationMs":10000,"message":{"role":"system","content":"Turn duration"}}
+{"type":"user","timestamp":"2026-03-26T12:02:00Z","message":{"role":"user","content":"Again"}}
+{"type":"assistant","timestamp":"2026-03-26T12:02:05Z","message":{"role":"assistant","model":"claude-sonnet-4-20250514","usage":{"input_tokens":150,"output_tokens":75,"cache_creation_input_tokens":0,"cache_read_input_tokens":20},"stop_reason":"end_turn","content":[{"type":"text","text":"Done"}]}}
+{"type":"system","timestamp":"2026-03-26T12:02:06Z","subtype":"turn_duration","durationMs":5000,"message":{"role":"system","content":"Turn duration"}}
+{"type":"user","timestamp":"2026-03-26T12:03:00Z","isSidechain":true,"agentId":"agent-sub-1","message":{"role":"user","content":"Subagent task"}}
+{"type":"assistant","timestamp":"2026-03-26T12:03:10Z","message":{"role":"assistant","model":"claude-sonnet-4-20250514","usage":{"input_tokens":80,"output_tokens":40,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"stop_reason":"end_turn","content":[{"type":"text","text":"Subagent done"}]}}
+{"type":"assistant","timestamp":"2026-03-26T12:03:11Z","isApiErrorMessage":true,"message":{"role":"assistant","model":"<synthetic>","usage":{"input_tokens":0,"output_tokens":0},"stop_reason":null,"content":[]}}
+{"type":"progress","timestamp":"2026-03-26T12:03:12Z"}
+{"type":"queue-operation","timestamp":"2026-03-26T12:03:13Z"}
+{"type":"file-history-snapshot","timestamp":"2026-03-26T12:03:14Z"}
+{"type":"summary","timestamp":"2026-03-26T12:03:15Z"}
+{"type":"last-prompt","timestamp":"2026-03-26T12:03:16Z"}

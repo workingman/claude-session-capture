@@ -1,0 +1,53 @@
+sequenceDiagram
+    participant CC as Claude Code
+    participant Hook as Hook Script
+    participant Cache as Local Cache
+    participant CFA as Cloudflare Access
+    participant Worker as Ingest Worker
+    participant R2 as R2 Bucket
+    participant D1 as D1 Database
+    participant FTS as D1 FTS5
+    participant AI as Workers AI
+    participant V as Vectorize
+
+    Note over CC,Hook: SessionStart
+    CC->>Hook: SessionStart event (stdin: session_id, model)
+    Hook->>Cache: Cache model + session_id to ~/.session-capture/{id}.start
+
+    Note over CC,Hook: ... session in progress ...
+
+    Note over CC,Hook: SessionEnd
+    CC->>Hook: SessionEnd event (stdin: session_id, transcript_path, cwd)
+    Hook->>Hook: Check local dedup ledger
+    alt Session already uploaded
+        Hook-->>Hook: Skip (exit cleanly)
+    else New session
+        Hook->>Cache: Read cached SessionStart metadata
+        Hook->>Hook: Read transcript from filesystem
+        Hook->>CFA: POST /ingest (transcript + hook metadata + auth header)
+        CFA->>CFA: Validate JWT against corporate IdP
+        alt Auth invalid
+            CFA-->>Hook: 401 Unauthorized
+        else Auth valid
+            CFA->>Worker: Forward authenticated request
+            Worker->>Worker: Parse JSONL transcript
+            Worker->>Worker: Extract metadata (models, tokens, tools, thinking, etc.)
+            Worker->>Worker: Merge hook-provided context (model, cwd, permission_mode)
+            Worker->>R2: PUT {project}/{ts}_{session_id}/raw.jsonl
+            R2-->>Worker: 200 OK
+            Worker->>R2: PUT {project}/{ts}_{session_id}/meta.json
+            R2-->>Worker: 200 OK
+            Worker->>D1: INSERT OR IGNORE INTO sessions (...)
+            D1-->>Worker: OK
+            Worker-->>Hook: 200 OK { status: "ok", session_id: "..." }
+
+            Note over Worker,V: Async indexing (non-blocking)
+            Worker->>Worker: Chunk transcript by turns
+            Worker->>FTS: Insert chunks into FTS5 index
+            Worker->>AI: Embed chunks
+            AI-->>Worker: Chunk vectors
+            Worker->>V: Upsert vectors
+        end
+        Hook->>Hook: Record session ID in local dedup ledger
+        Hook->>Cache: Clean up .start cache file
+    end

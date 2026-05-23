@@ -1,0 +1,10 @@
+{
+  "name": "session-capture-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Session Capture web UI — Firebase Hosting",
+  "scripts": {
+    "dev": "npx serve public",
+    "deploy": "firebase deploy --only hosting"
+  }
+}

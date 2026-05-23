@@ -1,0 +1,3 @@
+{"type":"user","timestamp":"2026-03-26T10:00:00Z","sessionId":"sess-minimal","cwd":"/home/dev/project","gitBranch":"main","permissionMode":"default","entrypoint":"direct","version":"1.0.42","message":{"role":"user","content":"Hello"}}
+{"type":"assistant","timestamp":"2026-03-26T10:00:05Z","message":{"role":"assistant","model":"claude-sonnet-4-20250514","usage":{"input_tokens":100,"output_tokens":50,"cache_creation_input_tokens":10,"cache_read_input_tokens":5},"stop_reason":"end_turn","content":[{"type":"text","text":"Hi there!"}]}}
+{"type":"system","timestamp":"2026-03-26T10:00:06Z","subtype":"turn_duration","durationMs":5000,"message":{"role":"system","content":"Turn duration"}}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session Capture</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Auth bar — always visible -->
+  <header id="header">
+    <div class="header-left">
+      <h1>Session Capture</h1>
+      <nav id="nav" class="hidden">
+        <a href="/" data-route="/">Dashboard</a>
+        <a href="/setup" data-route="/setup">Setup</a>
+        <a href="/settings" data-route="/settings">Settings</a>
+      </nav>
+    </div>
+    <div id="auth-area">
+      <button id="btn-signin" class="btn btn-primary hidden">Sign in with Google</button>
+      <div id="user-info" class="hidden">
+        <img id="user-avatar" alt="" width="32" height="32">
+        <span id="user-name"></span>
+        <button id="btn-signout" class="btn btn-small">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page container — swapped by router -->
+  <main id="app">
+    <div id="page-loading" class="page">
+      <p>Loading...</p>
+    </div>
+  </main>
+
+  <!-- Page templates -->
+  <template id="tpl-signin">
+    <div class="page center">
+      <h2>Welcome to Session Capture</h2>
+      <p>Sign in with your Sense &amp; Motion Google account to continue.</p>
+      <button class="btn btn-primary btn-large" id="tpl-btn-signin">Sign in with Google</button>
+    </div>
+  </template>
+
+  <template id="tpl-dashboard">
+    <div class="page">
+      <h2>Dashboard</h2>
+      <p class="muted">Recent sessions will appear here once the API is connected.</p>
+      <div id="session-list" class="placeholder-box">
+        <p>No sessions loaded yet.</p>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-setup">
+    <div class="page">
+      <h2>CLI Setup</h2>
+      <p>Authorize your machine to automatically capture Claude Code sessions.</p>
+      <div id="setup-status">
+        <button id="btn-authorize" class="btn btn-primary">Authorize with Google</button>
+        <p class="muted">This grants a refresh token so the CLI can upload sessions on your behalf.</p>
+      </div>
+      <div id="setup-result" class="hidden">
+        <p>Run this in your terminal to complete setup:</p>
+        <pre id="setup-command"></pre>
+        <button id="btn-copy-setup" class="btn btn-small">Copy to clipboard</button>
+        <div class="warn">
+          Your refresh token is shown once. If you lose it, click Authorize again.
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-session">
+    <div class="page">
+      <h2>Session Detail</h2>
+      <p class="muted">Session viewer coming soon.</p>
+    </div>
+  </template>
+
+  <template id="tpl-settings">
+    <div class="page">
+      <h2>Settings</h2>
+      <p class="muted">Per-user settings (filters, tags, retention) coming soon.</p>
+    </div>
+  </template>
+
+  <template id="tpl-not-found">
+    <div class="page center">
+      <h2>404</h2>
+      <p>Page not found. <a href="/">Go home</a></p>
+    </div>
+  </template>
+
+  <!-- Firebase SDK (compat for simplicity — no build step) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/router.js"></script>
+  <script src="/js/pages/setup.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

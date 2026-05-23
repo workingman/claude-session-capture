@@ -1,0 +1,35 @@
+sequenceDiagram
+    participant Ingest as POST /ingest
+    participant WU as waitUntil
+    participant Chunker
+    participant FTS as FTS Indexer
+    participant Queue as EMBED_QUEUE
+    participant Consumer as Queue Consumer
+    participant AI as Workers AI
+    participant Vec as Vectorize
+
+    Ingest->>Ingest: parse, store R2/D1
+    Ingest-->>WU: ctx.waitUntil(indexAsync)
+    Ingest-->>Ingest: return 200 OK
+
+    WU->>Chunker: chunkTranscript(transcript)
+    Chunker-->>WU: Chunk[]
+
+    par FTS Index
+        WU->>FTS: indexChunksToFts(db, chunks)
+        FTS-->>WU: done
+    and Enqueue for Embedding
+        WU->>Queue: send(messages) [batched, max 50 chunks/msg]
+        Queue-->>WU: done
+    end
+
+    Note over Queue,Consumer: Async (seconds later)
+
+    Queue->>Consumer: batch of messages (max 10 msgs / 5s timeout)
+
+    loop Each message in batch
+        Consumer->>AI: embedTexts(chunk texts) [max 100 per call]
+        AI-->>Consumer: number[][] (768-dim each)
+        Consumer->>Vec: upsertChunkVectors(vectors + metadata)
+        Vec-->>Consumer: done
+    end

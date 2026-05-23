@@ -1,0 +1,28 @@
+# Temp / scratch
+.tmp/
+
+# Node
+node_modules/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+tfplan
+
+# OS
+.DS_Store
+
+# Secrets (should never be committed)
+*.key
+*.pem
+
+# Wrangler build/cache
+.wrangler/
+worker/.wrangler/
+worker/myproject/
+
+# Session scratch files
+sample-session.md
+next-session-prompt.md
